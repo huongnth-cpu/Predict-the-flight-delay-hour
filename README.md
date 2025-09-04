@@ -1,12 +1,12 @@
-# NYCFlights13 - Flight Delay Prediction
+# NYCFlights13 - Flight Delay Analysis
 
-> **Dự báo chuyến bay trễ sử dụng Machine Learning với dữ liệu NYCFlights13 (2013)**
+> **Phân tích độ trễ chuyến bay sử dụng dữ liệu NYCFlights13 (2013)**
 
 ## 🎯 Mục tiêu dự án
 
-- Dự báo chuyến bay trễ ≥15 phút
-- Tạo dashboard tương tác với Streamlit
-- Giải thích mô hình bằng SHAP
+- Phân tích các yếu tố ảnh hưởng đến độ trễ chuyến bay
+- Tạo dashboard tương tác với Streamlit để hiển thị insights
+- Phân tích xu hướng và mẫu trễ chuyến bay
 - Cung cấp insights cho quản lý hàng không
 
 ## 📊 Dữ liệu
@@ -42,16 +42,16 @@ pip install -r requirements.txt
 python scripts/check_data.py
 ```
 
-### 3. Run Pipeline
+### 3. Run Analysis Pipeline
 ```bash
-# Data processing
+# Data processing and analysis
 python src/data/data_processing.py
 
-# Model training
-python src/models/train.py
+# Statistical analysis
+python src/analysis/delay_analysis.py
 
-# Evaluation
-python src/evaluation/model_evaluation.py
+# Generate reports
+python src/reports/generate_reports.py
 
 # Dashboard
 streamlit run dashboard/app.py

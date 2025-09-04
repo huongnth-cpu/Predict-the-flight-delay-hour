@@ -12,9 +12,15 @@ REM Add all files
 echo Adding files...
 git add .
 
+REM Get current date and time for commit message
+for /f "tokens=2 delims==" %%a in ('wmic OS Get localdatetime /value') do set "dt=%%a"
+set "YY=%dt:~2,2%" & set "YYYY=%dt:~0,4%" & set "MM=%dt:~4,2%" & set "DD=%dt:~6,2%"
+set "HH=%dt:~8,2%" & set "Min=%dt:~10,2%" & set "Sec=%dt:~12,2%"
+set "timestamp=%YYYY%-%MM%-%DD% %HH%:%Min%:%Sec%"
+
 REM Commit changes
-echo Committing...
-git commit -m "Update: NYCFlights13 Flight Delay Prediction Project"
+echo Committing with timestamp: %timestamp%
+git commit -m "Auto commit: %timestamp%"
 
 REM Push to GitHub
 echo Pushing to GitHub...

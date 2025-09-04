@@ -1,5 +1,5 @@
 """
-Streamlit Dashboard for NYCFlights13 Flight Delay Prediction
+Streamlit Dashboard for NYCFlights13 Flight Delay Analysis
 """
 
 import streamlit as st
@@ -11,10 +11,13 @@ import plotly.graph_objects as go
 from plotly.subplots import make_subplots
 import logging
 from pathlib import Path
+import sys
+sys.path.append('.')
+from src.aviation.flight_operations import AviationDataProcessor, FlightDelayAnalyzer
 
 # Configure page
 st.set_page_config(
-    page_title="NYCFlights13 Flight Delay Prediction",
+    page_title="NYCFlights13 Flight Delay Analysis",
     page_icon="✈️",
     layout="wide",
     initial_sidebar_state="expanded"
@@ -28,6 +31,13 @@ st.markdown("""
         color: #1f77b4;
         text-align: center;
         margin-bottom: 2rem;
+    }
+    .analysis-card {
+        background-color: #f8f9fa;
+        padding: 1.5rem;
+        border-radius: 0.5rem;
+        border-left: 4px solid #28a745;
+        margin: 1rem 0;
     }
     .metric-card {
         background-color: #f0f2f6;
@@ -132,7 +142,7 @@ def main():
     """Main dashboard function"""
     
     # Header
-    st.markdown('<h1 class="main-header">✈️ NYCFlights13 Flight Delay Prediction</h1>', 
+    st.markdown('<h1 class="main-header">✈️ NYCFlights13 Flight Delay Analysis</h1>', 
                 unsafe_allow_html=True)
     
     # Load data and models
@@ -155,10 +165,10 @@ def main():
         st.sidebar.success("✅ Models loaded successfully")
     
     # Main content
-    tab1, tab2, tab3, tab4 = st.tabs(["🔮 Prediction", "📊 Data Analysis", "📈 Model Performance", "ℹ️ About"])
+    tab1, tab2, tab3, tab4 = st.tabs(["📊 Delay Analysis", "📈 Trends & Patterns", "🏢 Carrier Performance", "ℹ️ About"])
     
     with tab1:
-        st.header("Flight Delay Prediction")
+        st.header("Flight Delay Analysis")
         
         if model and preprocessor:
             col1, col2 = st.columns(2)
