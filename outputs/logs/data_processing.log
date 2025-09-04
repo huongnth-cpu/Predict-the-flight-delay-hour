@@ -1,0 +1,661 @@
+2025-09-03 08:35:44,609 - INFO - ============================================================
+2025-09-03 08:35:44,610 - INFO - Loading data from nycflights.csv
+2025-09-03 08:35:44,787 - INFO - Data loaded successfully. Shape: (32735, 16)
+2025-09-03 08:35:44,788 - WARNING - Checkpoint T002.1 not found in KETQUA.md
+2025-09-03 08:35:44,789 - INFO - === DATA EXPLORATION ===
+2025-09-03 08:35:44,789 - INFO - Dataset shape: (32735, 16)
+2025-09-03 08:35:44,790 - INFO - Columns: ['year', 'month', 'day', 'dep_time', 'dep_delay', 'arr_time', 'arr_delay', 'carrier', 'tailnum', 'flight', 'origin', 'dest', 'air_time', 'distance', 'hour', 'minute']
+2025-09-03 08:35:44,806 - INFO - Data types:
+year          int64
+month         int64
+day           int64
+dep_time      int64
+dep_delay     int64
+arr_time      int64
+arr_delay     int64
+carrier      object
+tailnum      object
+flight        int64
+origin       object
+dest         object
+air_time      int64
+distance      int64
+hour          int64
+minute        int64
+dtype: object
+2025-09-03 08:35:44,824 - INFO - Missing values:
+year         0
+month        0
+day          0
+dep_time     0
+dep_delay    0
+arr_time     0
+arr_delay    0
+carrier      0
+tailnum      0
+flight       0
+origin       0
+dest         0
+air_time     0
+distance     0
+hour         0
+minute       0
+dtype: int64
+2025-09-03 08:35:44,890 - INFO - Sample data:
+   year  month  day  dep_time  dep_delay  arr_time  ...  origin dest air_time  distance hour minute
+0  2013      6   30       940         15      1216  ...     JFK  LAX      313      2475    9     40
+1  2013      5    7      1657         -3      2104  ...     JFK  SJU      216      1598   16     57
+2  2013     12    8       859         -1      1238  ...     JFK  LAX      376      2475    8     59
+3  2013      5   14      1841         -4      2122  ...     JFK  TPA      135      1005   18     41
+4  2013      7   21      1102         -3      1230  ...     LGA  ORF       50       296   11      2
+
+[5 rows x 16 columns]
+2025-09-03 08:35:44,993 - INFO - Basic statistics:
+          year         month           day  ...      distance          hour        minute
+count  32735.0  32735.000000  32735.000000  ...  32735.000000  32735.000000  32735.000000
+mean    2013.0      6.576081     15.777241  ...   1046.244051     13.174462     31.819704
+std        0.0      3.413269      8.793983  ...    733.681907      4.899536     18.226010
+min     2013.0      1.000000      1.000000  ...     94.000000      0.000000      0.000000
+25%     2013.0      4.000000      8.000000  ...    502.000000      9.000000     16.000000
+50%     2013.0      7.000000     16.000000  ...    888.000000     13.000000     32.000000
+75%     2013.0     10.000000     23.000000  ...   1391.000000     17.000000     49.000000
+max     2013.0     12.000000     31.000000  ...   4983.000000     24.000000     59.000000
+
+[8 rows x 12 columns]
+2025-09-03 08:35:44,997 - INFO - === DATA CLEANING ===
+2025-09-03 08:35:45,003 - INFO - Handling missing values...
+2025-09-03 08:35:45,060 - INFO - Missing values: 0 -> 0
+2025-09-03 08:35:45,173 - INFO - Duplicates removed: 0 -> 0
+2025-09-03 08:35:45,174 - INFO - Converting data types...
+2025-09-03 08:35:45,194 - INFO - Data cleaning completed successfully
+2025-09-03 08:35:45,195 - WARNING - Checkpoint T002.2 not found in KETQUA.md
+2025-09-03 08:35:45,197 - INFO - === FEATURE ENGINEERING ===
+2025-09-03 08:35:45,199 - INFO - Creating delay-based features...
+2025-09-03 08:35:45,206 - INFO - Creating distance-based features...
+2025-09-03 08:35:45,209 - INFO - Creating route features...
+2025-09-03 08:37:02,203 - INFO - ============================================================
+2025-09-03 08:37:02,203 - INFO - Loading data from nycflights.csv
+2025-09-03 08:37:02,332 - INFO - Data loaded successfully. Shape: (32735, 16)
+2025-09-03 08:37:02,334 - WARNING - Checkpoint T002.1 not found in KETQUA.md
+2025-09-03 08:37:02,335 - INFO - === DATA EXPLORATION ===
+2025-09-03 08:37:02,335 - INFO - Dataset shape: (32735, 16)
+2025-09-03 08:37:02,335 - INFO - Columns: ['year', 'month', 'day', 'dep_time', 'dep_delay', 'arr_time', 'arr_delay', 'carrier', 'tailnum', 'flight', 'origin', 'dest', 'air_time', 'distance', 'hour', 'minute']
+2025-09-03 08:37:02,337 - INFO - Data types:
+year          int64
+month         int64
+day           int64
+dep_time      int64
+dep_delay     int64
+arr_time      int64
+arr_delay     int64
+carrier      object
+tailnum      object
+flight        int64
+origin       object
+dest         object
+air_time      int64
+distance      int64
+hour          int64
+minute        int64
+dtype: object
+2025-09-03 08:37:02,358 - INFO - Missing values:
+year         0
+month        0
+day          0
+dep_time     0
+dep_delay    0
+arr_time     0
+arr_delay    0
+carrier      0
+tailnum      0
+flight       0
+origin       0
+dest         0
+air_time     0
+distance     0
+hour         0
+minute       0
+dtype: int64
+2025-09-03 08:37:02,393 - INFO - Sample data:
+   year  month  day  dep_time  dep_delay  arr_time  ...  origin dest air_time  distance hour minute
+0  2013      6   30       940         15      1216  ...     JFK  LAX      313      2475    9     40
+1  2013      5    7      1657         -3      2104  ...     JFK  SJU      216      1598   16     57
+2  2013     12    8       859         -1      1238  ...     JFK  LAX      376      2475    8     59
+3  2013      5   14      1841         -4      2122  ...     JFK  TPA      135      1005   18     41
+4  2013      7   21      1102         -3      1230  ...     LGA  ORF       50       296   11      2
+
+[5 rows x 16 columns]
+2025-09-03 08:37:02,487 - INFO - Basic statistics:
+          year         month           day  ...      distance          hour        minute
+count  32735.0  32735.000000  32735.000000  ...  32735.000000  32735.000000  32735.000000
+mean    2013.0      6.576081     15.777241  ...   1046.244051     13.174462     31.819704
+std        0.0      3.413269      8.793983  ...    733.681907      4.899536     18.226010
+min     2013.0      1.000000      1.000000  ...     94.000000      0.000000      0.000000
+25%     2013.0      4.000000      8.000000  ...    502.000000      9.000000     16.000000
+50%     2013.0      7.000000     16.000000  ...    888.000000     13.000000     32.000000
+75%     2013.0     10.000000     23.000000  ...   1391.000000     17.000000     49.000000
+max     2013.0     12.000000     31.000000  ...   4983.000000     24.000000     59.000000
+
+[8 rows x 12 columns]
+2025-09-03 08:37:02,488 - INFO - === DATA CLEANING ===
+2025-09-03 08:37:02,493 - INFO - Handling missing values...
+2025-09-03 08:37:02,552 - INFO - Missing values: 0 -> 0
+2025-09-03 08:37:02,653 - INFO - Duplicates removed: 0 -> 0
+2025-09-03 08:37:02,654 - INFO - Converting data types...
+2025-09-03 08:37:02,654 - INFO - Creating datetime column from year, month, day...
+2025-09-03 08:37:02,671 - INFO - Data cleaning completed successfully
+2025-09-03 08:37:02,672 - WARNING - Checkpoint T002.2 not found in KETQUA.md
+2025-09-03 08:37:02,672 - INFO - === FEATURE ENGINEERING ===
+2025-09-03 08:37:02,673 - INFO - Creating time-based features...
+2025-09-03 08:37:02,686 - INFO - Creating delay-based features...
+2025-09-03 08:37:02,689 - INFO - Creating distance-based features...
+2025-09-03 08:37:02,693 - INFO - No weather columns found, skipping weather features
+2025-09-03 08:37:02,694 - INFO - Creating route features...
+2025-09-03 08:37:02,718 - INFO - Feature engineering completed successfully
+2025-09-03 08:37:02,721 - WARNING - Checkpoint T002.3 not found in KETQUA.md
+2025-09-03 08:37:02,722 - INFO - === TARGET VARIABLE CREATION ===
+2025-09-03 08:37:02,725 - INFO - Target variable 'delayed' created:
+2025-09-03 08:37:02,725 - INFO -   - Delayed flights: 7,089 (21.66%)
+2025-09-03 08:37:02,727 - INFO -   - On-time flights: 25,646 (78.34%)
+2025-09-03 08:37:02,727 - INFO -   - Total flights: 32,735
+2025-09-03 08:37:02,729 - WARNING - Checkpoint T002.4 not found in KETQUA.md
+2025-09-03 08:37:02,730 - INFO - === DATA QUALITY VALIDATION ===
+2025-09-03 08:37:02,791 - INFO - Data Quality Report:
+2025-09-03 08:37:02,792 - INFO -   - Total rows: 32,735
+2025-09-03 08:37:02,794 - INFO -   - Total columns: 30
+2025-09-03 08:37:02,794 - INFO -   - Missing data: 0.00%
+2025-09-03 08:37:02,794 - INFO -   - Quality score: 100.00/100
+2025-09-03 08:37:02,810 - WARNING - Checkpoint T002.5 not found in KETQUA.md
+2025-09-03 08:37:02,811 - INFO - === SAVING PROCESSED DATA ===
+2025-09-03 08:37:04,035 - INFO - Processed data saved to: outputs/data/nycflights_processed.parquet
+2025-09-03 08:38:29,204 - INFO - ============================================================
+2025-09-03 08:38:29,205 - INFO - Loading data from nycflights.csv
+2025-09-03 08:38:29,334 - INFO - Data loaded successfully. Shape: (32735, 16)
+2025-09-03 08:38:29,335 - WARNING - Checkpoint T002.1 not found in KETQUA.md
+2025-09-03 08:38:29,336 - INFO - === DATA EXPLORATION ===
+2025-09-03 08:38:29,337 - INFO - Dataset shape: (32735, 16)
+2025-09-03 08:38:29,338 - INFO - Columns: ['year', 'month', 'day', 'dep_time', 'dep_delay', 'arr_time', 'arr_delay', 'carrier', 'tailnum', 'flight', 'origin', 'dest', 'air_time', 'distance', 'hour', 'minute']
+2025-09-03 08:38:29,341 - INFO - Data types:
+year          int64
+month         int64
+day           int64
+dep_time      int64
+dep_delay     int64
+arr_time      int64
+arr_delay     int64
+carrier      object
+tailnum      object
+flight        int64
+origin       object
+dest         object
+air_time      int64
+distance      int64
+hour          int64
+minute        int64
+dtype: object
+2025-09-03 08:38:29,353 - INFO - Missing values:
+year         0
+month        0
+day          0
+dep_time     0
+dep_delay    0
+arr_time     0
+arr_delay    0
+carrier      0
+tailnum      0
+flight       0
+origin       0
+dest         0
+air_time     0
+distance     0
+hour         0
+minute       0
+dtype: int64
+2025-09-03 08:38:29,382 - INFO - Sample data:
+   year  month  day  dep_time  dep_delay  arr_time  ...  origin dest air_time  distance hour minute
+0  2013      6   30       940         15      1216  ...     JFK  LAX      313      2475    9     40
+1  2013      5    7      1657         -3      2104  ...     JFK  SJU      216      1598   16     57
+2  2013     12    8       859         -1      1238  ...     JFK  LAX      376      2475    8     59
+3  2013      5   14      1841         -4      2122  ...     JFK  TPA      135      1005   18     41
+4  2013      7   21      1102         -3      1230  ...     LGA  ORF       50       296   11      2
+
+[5 rows x 16 columns]
+2025-09-03 08:38:29,471 - INFO - Basic statistics:
+          year         month           day  ...      distance          hour        minute
+count  32735.0  32735.000000  32735.000000  ...  32735.000000  32735.000000  32735.000000
+mean    2013.0      6.576081     15.777241  ...   1046.244051     13.174462     31.819704
+std        0.0      3.413269      8.793983  ...    733.681907      4.899536     18.226010
+min     2013.0      1.000000      1.000000  ...     94.000000      0.000000      0.000000
+25%     2013.0      4.000000      8.000000  ...    502.000000      9.000000     16.000000
+50%     2013.0      7.000000     16.000000  ...    888.000000     13.000000     32.000000
+75%     2013.0     10.000000     23.000000  ...   1391.000000     17.000000     49.000000
+max     2013.0     12.000000     31.000000  ...   4983.000000     24.000000     59.000000
+
+[8 rows x 12 columns]
+2025-09-03 08:38:29,472 - INFO - === DATA CLEANING ===
+2025-09-03 08:38:29,475 - INFO - Handling missing values...
+2025-09-03 08:38:29,526 - INFO - Missing values: 0 -> 0
+2025-09-03 08:38:29,634 - INFO - Duplicates removed: 0 -> 0
+2025-09-03 08:38:29,634 - INFO - Converting data types...
+2025-09-03 08:38:29,635 - INFO - Creating datetime column from year, month, day...
+2025-09-03 08:38:29,643 - INFO - Data cleaning completed successfully
+2025-09-03 08:38:29,646 - WARNING - Checkpoint T002.2 not found in KETQUA.md
+2025-09-03 08:38:29,647 - INFO - === FEATURE ENGINEERING ===
+2025-09-03 08:38:29,648 - INFO - Creating time-based features...
+2025-09-03 08:38:29,656 - INFO - Creating delay-based features...
+2025-09-03 08:38:29,661 - INFO - Creating distance-based features...
+2025-09-03 08:38:29,667 - INFO - No weather columns found, skipping weather features
+2025-09-03 08:38:29,668 - INFO - Creating route features...
+2025-09-03 08:38:29,686 - INFO - Feature engineering completed successfully
+2025-09-03 08:38:29,687 - WARNING - Checkpoint T002.3 not found in KETQUA.md
+2025-09-03 08:38:29,687 - INFO - === TARGET VARIABLE CREATION ===
+2025-09-03 08:38:29,690 - INFO - Target variable 'delayed' created:
+2025-09-03 08:38:29,691 - INFO -   - Delayed flights: 7,089 (21.66%)
+2025-09-03 08:38:29,691 - INFO -   - On-time flights: 25,646 (78.34%)
+2025-09-03 08:38:29,692 - INFO -   - Total flights: 32,735
+2025-09-03 08:38:29,693 - WARNING - Checkpoint T002.4 not found in KETQUA.md
+2025-09-03 08:38:29,695 - INFO - === DATA QUALITY VALIDATION ===
+2025-09-03 08:38:29,743 - INFO - Data Quality Report:
+2025-09-03 08:38:29,744 - INFO -   - Total rows: 32,735
+2025-09-03 08:38:29,746 - INFO -   - Total columns: 30
+2025-09-03 08:38:29,746 - INFO -   - Missing data: 0.00%
+2025-09-03 08:38:29,747 - INFO -   - Quality score: 100.00/100
+2025-09-03 08:38:29,754 - WARNING - Checkpoint T002.5 not found in KETQUA.md
+2025-09-03 08:38:29,754 - INFO - === SAVING PROCESSED DATA ===
+2025-09-03 08:38:29,917 - INFO - Processed data saved to: outputs/data/nycflights_processed.parquet
+2025-09-03 08:39:47,566 - INFO - ============================================================
+2025-09-03 08:39:47,567 - INFO - Loading data from nycflights.csv
+2025-09-03 08:39:47,698 - INFO - Data loaded successfully. Shape: (32735, 16)
+2025-09-03 08:39:47,699 - WARNING - Checkpoint T002.1 not found in KETQUA.md
+2025-09-03 08:39:47,700 - INFO - === DATA EXPLORATION ===
+2025-09-03 08:39:47,700 - INFO - Dataset shape: (32735, 16)
+2025-09-03 08:39:47,700 - INFO - Columns: ['year', 'month', 'day', 'dep_time', 'dep_delay', 'arr_time', 'arr_delay', 'carrier', 'tailnum', 'flight', 'origin', 'dest', 'air_time', 'distance', 'hour', 'minute']
+2025-09-03 08:39:47,702 - INFO - Data types:
+year          int64
+month         int64
+day           int64
+dep_time      int64
+dep_delay     int64
+arr_time      int64
+arr_delay     int64
+carrier      object
+tailnum      object
+flight        int64
+origin       object
+dest         object
+air_time      int64
+distance      int64
+hour          int64
+minute        int64
+dtype: object
+2025-09-03 08:39:47,719 - INFO - Missing values:
+year         0
+month        0
+day          0
+dep_time     0
+dep_delay    0
+arr_time     0
+arr_delay    0
+carrier      0
+tailnum      0
+flight       0
+origin       0
+dest         0
+air_time     0
+distance     0
+hour         0
+minute       0
+dtype: int64
+2025-09-03 08:39:47,751 - INFO - Sample data:
+   year  month  day  dep_time  dep_delay  arr_time  ...  origin dest air_time  distance hour minute
+0  2013      6   30       940         15      1216  ...     JFK  LAX      313      2475    9     40
+1  2013      5    7      1657         -3      2104  ...     JFK  SJU      216      1598   16     57
+2  2013     12    8       859         -1      1238  ...     JFK  LAX      376      2475    8     59
+3  2013      5   14      1841         -4      2122  ...     JFK  TPA      135      1005   18     41
+4  2013      7   21      1102         -3      1230  ...     LGA  ORF       50       296   11      2
+
+[5 rows x 16 columns]
+2025-09-03 08:39:47,850 - INFO - Basic statistics:
+          year         month           day  ...      distance          hour        minute
+count  32735.0  32735.000000  32735.000000  ...  32735.000000  32735.000000  32735.000000
+mean    2013.0      6.576081     15.777241  ...   1046.244051     13.174462     31.819704
+std        0.0      3.413269      8.793983  ...    733.681907      4.899536     18.226010
+min     2013.0      1.000000      1.000000  ...     94.000000      0.000000      0.000000
+25%     2013.0      4.000000      8.000000  ...    502.000000      9.000000     16.000000
+50%     2013.0      7.000000     16.000000  ...    888.000000     13.000000     32.000000
+75%     2013.0     10.000000     23.000000  ...   1391.000000     17.000000     49.000000
+max     2013.0     12.000000     31.000000  ...   4983.000000     24.000000     59.000000
+
+[8 rows x 12 columns]
+2025-09-03 08:39:47,851 - INFO - === DATA CLEANING ===
+2025-09-03 08:39:47,856 - INFO - Handling missing values...
+2025-09-03 08:39:47,917 - INFO - Missing values: 0 -> 0
+2025-09-03 08:39:48,010 - INFO - Duplicates removed: 0 -> 0
+2025-09-03 08:39:48,011 - INFO - Converting data types...
+2025-09-03 08:39:48,012 - INFO - Creating datetime column from year, month, day...
+2025-09-03 08:39:48,022 - INFO - Data cleaning completed successfully
+2025-09-03 08:39:48,025 - WARNING - Checkpoint T002.2 not found in KETQUA.md
+2025-09-03 08:39:48,026 - INFO - === FEATURE ENGINEERING ===
+2025-09-03 08:39:48,026 - INFO - Creating time-based features...
+2025-09-03 08:39:48,035 - INFO - Creating delay-based features...
+2025-09-03 08:39:48,041 - INFO - Creating distance-based features...
+2025-09-03 08:39:48,045 - INFO - No weather columns found, skipping weather features
+2025-09-03 08:39:48,045 - INFO - Creating route features...
+2025-09-03 08:39:48,064 - INFO - Feature engineering completed successfully
+2025-09-03 08:39:48,065 - WARNING - Checkpoint T002.3 not found in KETQUA.md
+2025-09-03 08:39:48,065 - INFO - === TARGET VARIABLE CREATION ===
+2025-09-03 08:39:48,067 - INFO - Target variable 'delayed' created:
+2025-09-03 08:39:48,067 - INFO -   - Delayed flights: 7,089 (21.66%)
+2025-09-03 08:39:48,068 - INFO -   - On-time flights: 25,646 (78.34%)
+2025-09-03 08:39:48,068 - INFO -   - Total flights: 32,735
+2025-09-03 08:39:48,069 - WARNING - Checkpoint T002.4 not found in KETQUA.md
+2025-09-03 08:39:48,069 - INFO - === DATA QUALITY VALIDATION ===
+2025-09-03 08:39:48,123 - INFO - Data Quality Report:
+2025-09-03 08:39:48,124 - INFO -   - Total rows: 32,735
+2025-09-03 08:39:48,125 - INFO -   - Total columns: 30
+2025-09-03 08:39:48,126 - INFO -   - Missing data: 0.00%
+2025-09-03 08:39:48,126 - INFO -   - Quality score: 100.00/100
+2025-09-03 08:39:48,132 - WARNING - Checkpoint T002.5 not found in KETQUA.md
+2025-09-03 08:39:48,133 - INFO - === SAVING PROCESSED DATA ===
+2025-09-03 08:39:48,302 - INFO - Processed data saved to: outputs/data/nycflights_processed.parquet
+2025-09-03 08:39:48,308 - INFO - Data quality report saved to: outputs/reports/data_quality_report.json
+2025-09-03 08:39:48,311 - INFO - Data summary saved to: outputs/reports/data_summary.md
+2025-09-03 08:39:48,312 - WARNING - Checkpoint T002.6 not found in KETQUA.md
+2025-09-03 08:39:48,312 - INFO - ============================================================
+2025-09-03 09:08:01,851 - INFO - ============================================================
+2025-09-03 09:08:01,852 - INFO - Loading data from nycflights.csv
+2025-09-03 09:08:01,982 - INFO - Data loaded successfully. Shape: (32735, 16)
+2025-09-03 09:08:01,984 - WARNING - Checkpoint T002.1 not found in KETQUA.md
+2025-09-03 09:08:01,985 - INFO - === DATA EXPLORATION ===
+2025-09-03 09:08:01,986 - INFO - Dataset shape: (32735, 16)
+2025-09-03 09:08:01,987 - INFO - Columns: ['year', 'month', 'day', 'dep_time', 'dep_delay', 'arr_time', 'arr_delay', 'carrier', 'tailnum', 'flight', 'origin', 'dest', 'air_time', 'distance', 'hour', 'minute']
+2025-09-03 09:08:01,989 - INFO - Data types:
+year          int64
+month         int64
+day           int64
+dep_time      int64
+dep_delay     int64
+arr_time      int64
+arr_delay     int64
+carrier      object
+tailnum      object
+flight        int64
+origin       object
+dest         object
+air_time      int64
+distance      int64
+hour          int64
+minute        int64
+dtype: object
+2025-09-03 09:08:02,008 - INFO - Missing values:
+year         0
+month        0
+day          0
+dep_time     0
+dep_delay    0
+arr_time     0
+arr_delay    0
+carrier      0
+tailnum      0
+flight       0
+origin       0
+dest         0
+air_time     0
+distance     0
+hour         0
+minute       0
+dtype: int64
+2025-09-03 09:08:02,042 - INFO - Sample data:
+   year  month  day  dep_time  dep_delay  arr_time  ...  origin dest air_time  distance hour minute
+0  2013      6   30       940         15      1216  ...     JFK  LAX      313      2475    9     40
+1  2013      5    7      1657         -3      2104  ...     JFK  SJU      216      1598   16     57
+2  2013     12    8       859         -1      1238  ...     JFK  LAX      376      2475    8     59
+3  2013      5   14      1841         -4      2122  ...     JFK  TPA      135      1005   18     41
+4  2013      7   21      1102         -3      1230  ...     LGA  ORF       50       296   11      2
+
+[5 rows x 16 columns]
+2025-09-03 09:08:02,139 - INFO - Basic statistics:
+          year         month           day  ...      distance          hour        minute
+count  32735.0  32735.000000  32735.000000  ...  32735.000000  32735.000000  32735.000000
+mean    2013.0      6.576081     15.777241  ...   1046.244051     13.174462     31.819704
+std        0.0      3.413269      8.793983  ...    733.681907      4.899536     18.226010
+min     2013.0      1.000000      1.000000  ...     94.000000      0.000000      0.000000
+25%     2013.0      4.000000      8.000000  ...    502.000000      9.000000     16.000000
+50%     2013.0      7.000000     16.000000  ...    888.000000     13.000000     32.000000
+75%     2013.0     10.000000     23.000000  ...   1391.000000     17.000000     49.000000
+max     2013.0     12.000000     31.000000  ...   4983.000000     24.000000     59.000000
+
+[8 rows x 12 columns]
+2025-09-03 09:08:02,139 - INFO - === DATA CLEANING ===
+2025-09-03 09:08:02,142 - INFO - Handling missing values...
+2025-09-03 09:08:02,192 - INFO - Missing values: 0 -> 0
+2025-09-03 09:08:02,293 - INFO - Duplicates removed: 0 -> 0
+2025-09-03 09:08:02,295 - INFO - Converting data types...
+2025-09-03 09:08:02,296 - INFO - Creating datetime column from year, month, day...
+2025-09-03 09:08:02,306 - INFO - Data cleaning completed successfully
+2025-09-03 09:08:02,307 - WARNING - Checkpoint T002.2 not found in KETQUA.md
+2025-09-03 09:08:02,307 - INFO - === FEATURE ENGINEERING ===
+2025-09-03 09:08:02,308 - INFO - Creating time-based features...
+2025-09-03 09:08:02,320 - INFO - Creating delay-based features...
+2025-09-03 09:08:02,324 - INFO - Creating distance-based features...
+2025-09-03 09:08:02,326 - INFO - No weather columns found, skipping weather features
+2025-09-03 09:08:02,328 - INFO - Creating route features...
+2025-09-03 09:08:02,345 - INFO - Feature engineering completed successfully
+2025-09-03 09:08:02,348 - WARNING - Checkpoint T002.3 not found in KETQUA.md
+2025-09-03 09:08:02,348 - INFO - === TARGET VARIABLE CREATION ===
+2025-09-03 09:08:02,351 - INFO - Target variable 'delayed' created:
+2025-09-03 09:08:02,351 - INFO -   - Delayed flights: 7,089 (21.66%)
+2025-09-03 09:08:02,351 - INFO -   - On-time flights: 25,646 (78.34%)
+2025-09-03 09:08:02,352 - INFO -   - Total flights: 32,735
+2025-09-03 09:08:02,353 - WARNING - Checkpoint T002.4 not found in KETQUA.md
+2025-09-03 09:08:02,353 - INFO - === DATA QUALITY VALIDATION ===
+2025-09-03 09:08:02,402 - INFO - Data Quality Report:
+2025-09-03 09:08:02,403 - INFO -   - Total rows: 32,735
+2025-09-03 09:08:02,403 - INFO -   - Total columns: 30
+2025-09-03 09:08:02,403 - INFO -   - Missing data: 0.00%
+2025-09-03 09:08:02,404 - INFO -   - Quality score: 100.00/100
+2025-09-03 09:08:02,410 - WARNING - Checkpoint T002.5 not found in KETQUA.md
+2025-09-03 09:08:02,412 - INFO - === SAVING PROCESSED DATA ===
+2025-09-03 09:08:02,571 - INFO - Processed data saved to: outputs/data/nycflights_processed.parquet
+2025-09-03 09:08:02,574 - INFO - Data quality report saved to: outputs/reports/data_quality_report.json
+2025-09-03 09:08:02,575 - INFO - Data summary saved to: outputs/reports/data_summary.md
+2025-09-03 09:08:02,577 - WARNING - Checkpoint T002.6 not found in KETQUA.md
+2025-09-03 09:08:02,578 - INFO - ============================================================
+2025-09-03 09:08:04,425 - INFO - ============================================================
+2025-09-03 09:08:04,425 - INFO - Loading data from nycflights.csv
+2025-09-03 09:08:04,537 - INFO - Data loaded successfully. Shape: (32735, 16)
+2025-09-03 09:08:04,538 - WARNING - Checkpoint T002.1 not found in KETQUA.md
+2025-09-03 09:08:04,538 - INFO - === DATA EXPLORATION ===
+2025-09-03 09:08:04,538 - INFO - Dataset shape: (32735, 16)
+2025-09-03 09:08:04,539 - INFO - Columns: ['year', 'month', 'day', 'dep_time', 'dep_delay', 'arr_time', 'arr_delay', 'carrier', 'tailnum', 'flight', 'origin', 'dest', 'air_time', 'distance', 'hour', 'minute']
+2025-09-03 09:08:04,540 - INFO - Data types:
+year          int64
+month         int64
+day           int64
+dep_time      int64
+dep_delay     int64
+arr_time      int64
+arr_delay     int64
+carrier      object
+tailnum      object
+flight        int64
+origin       object
+dest         object
+air_time      int64
+distance      int64
+hour          int64
+minute        int64
+dtype: object
+2025-09-03 09:08:04,553 - INFO - Missing values:
+year         0
+month        0
+day          0
+dep_time     0
+dep_delay    0
+arr_time     0
+arr_delay    0
+carrier      0
+tailnum      0
+flight       0
+origin       0
+dest         0
+air_time     0
+distance     0
+hour         0
+minute       0
+dtype: int64
+2025-09-03 09:08:04,582 - INFO - Sample data:
+   year  month  day  dep_time  dep_delay  arr_time  ...  origin dest air_time  distance hour minute
+0  2013      6   30       940         15      1216  ...     JFK  LAX      313      2475    9     40
+1  2013      5    7      1657         -3      2104  ...     JFK  SJU      216      1598   16     57
+2  2013     12    8       859         -1      1238  ...     JFK  LAX      376      2475    8     59
+3  2013      5   14      1841         -4      2122  ...     JFK  TPA      135      1005   18     41
+4  2013      7   21      1102         -3      1230  ...     LGA  ORF       50       296   11      2
+
+[5 rows x 16 columns]
+2025-09-03 09:08:04,655 - INFO - Basic statistics:
+          year         month           day  ...      distance          hour        minute
+count  32735.0  32735.000000  32735.000000  ...  32735.000000  32735.000000  32735.000000
+mean    2013.0      6.576081     15.777241  ...   1046.244051     13.174462     31.819704
+std        0.0      3.413269      8.793983  ...    733.681907      4.899536     18.226010
+min     2013.0      1.000000      1.000000  ...     94.000000      0.000000      0.000000
+25%     2013.0      4.000000      8.000000  ...    502.000000      9.000000     16.000000
+50%     2013.0      7.000000     16.000000  ...    888.000000     13.000000     32.000000
+75%     2013.0     10.000000     23.000000  ...   1391.000000     17.000000     49.000000
+max     2013.0     12.000000     31.000000  ...   4983.000000     24.000000     59.000000
+
+[8 rows x 12 columns]
+2025-09-03 09:08:04,656 - INFO - === DATA CLEANING ===
+2025-09-03 09:08:04,660 - INFO - Handling missing values...
+2025-09-03 09:08:04,707 - INFO - Missing values: 0 -> 0
+2025-09-03 09:08:04,818 - INFO - Duplicates removed: 0 -> 0
+2025-09-03 09:08:04,818 - INFO - Converting data types...
+2025-09-03 09:08:04,818 - INFO - Creating datetime column from year, month, day...
+2025-09-03 09:08:04,830 - INFO - Data cleaning completed successfully
+2025-09-03 09:08:04,833 - WARNING - Checkpoint T002.2 not found in KETQUA.md
+2025-09-03 09:08:04,833 - INFO - === FEATURE ENGINEERING ===
+2025-09-03 09:08:04,835 - INFO - Creating time-based features...
+2025-09-03 09:08:04,843 - INFO - Creating delay-based features...
+2025-09-03 09:08:04,851 - INFO - Creating distance-based features...
+2025-09-03 09:08:04,853 - INFO - No weather columns found, skipping weather features
+2025-09-03 09:08:04,854 - INFO - Creating route features...
+2025-09-03 09:08:04,872 - INFO - Feature engineering completed successfully
+2025-09-03 09:08:04,873 - WARNING - Checkpoint T002.3 not found in KETQUA.md
+2025-09-03 09:08:04,873 - INFO - === TARGET VARIABLE CREATION ===
+2025-09-03 09:08:04,875 - INFO - Target variable 'delayed' created:
+2025-09-03 09:08:04,875 - INFO -   - Delayed flights: 7,089 (21.66%)
+2025-09-03 09:08:04,875 - INFO -   - On-time flights: 25,646 (78.34%)
+2025-09-03 09:08:04,876 - INFO -   - Total flights: 32,735
+2025-09-03 09:08:04,878 - WARNING - Checkpoint T002.4 not found in KETQUA.md
+2025-09-03 09:08:04,880 - INFO - === DATA QUALITY VALIDATION ===
+2025-09-03 09:08:04,939 - INFO - Data Quality Report:
+2025-09-03 09:08:04,940 - INFO -   - Total rows: 32,735
+2025-09-03 09:08:04,940 - INFO -   - Total columns: 30
+2025-09-03 09:08:04,940 - INFO -   - Missing data: 0.00%
+2025-09-03 09:08:04,941 - INFO -   - Quality score: 100.00/100
+2025-09-03 09:08:04,952 - WARNING - Checkpoint T002.5 not found in KETQUA.md
+2025-09-03 09:08:04,953 - INFO - === SAVING PROCESSED DATA ===
+2025-09-03 09:08:05,143 - INFO - Processed data saved to: outputs/data/nycflights_processed.parquet
+2025-09-03 09:08:05,149 - INFO - Data quality report saved to: outputs/reports/data_quality_report.json
+2025-09-03 09:08:05,153 - INFO - Data summary saved to: outputs/reports/data_summary.md
+2025-09-03 09:08:05,154 - WARNING - Checkpoint T002.6 not found in KETQUA.md
+2025-09-03 09:08:05,155 - INFO - ============================================================
+2025-09-03 14:52:36,715 - INFO - ============================================================
+2025-09-03 14:52:36,716 - INFO - Loading data from nycflights.csv
+2025-09-03 14:52:36,750 - INFO - Data loaded successfully. Shape: (32735, 16)
+2025-09-03 14:52:36,751 - WARNING - Checkpoint T002.1 not found in KETQUA.md
+2025-09-03 14:52:36,751 - INFO - === DATA EXPLORATION ===
+2025-09-03 14:52:36,751 - INFO - Dataset shape: (32735, 16)
+2025-09-03 14:52:36,752 - INFO - Columns: ['year', 'month', 'day', 'dep_time', 'dep_delay', 'arr_time', 'arr_delay', 'carrier', 'tailnum', 'flight', 'origin', 'dest', 'air_time', 'distance', 'hour', 'minute']
+2025-09-03 14:52:36,753 - INFO - Data types:
+year          int64
+month         int64
+day           int64
+dep_time      int64
+dep_delay     int64
+arr_time      int64
+arr_delay     int64
+carrier      object
+tailnum      object
+flight        int64
+origin       object
+dest         object
+air_time      int64
+distance      int64
+hour          int64
+minute        int64
+dtype: object
+2025-09-03 14:52:36,758 - INFO - Missing values:
+year         0
+month        0
+day          0
+dep_time     0
+dep_delay    0
+arr_time     0
+arr_delay    0
+carrier      0
+tailnum      0
+flight       0
+origin       0
+dest         0
+air_time     0
+distance     0
+hour         0
+minute       0
+dtype: int64
+2025-09-03 14:52:36,770 - INFO - Sample data:
+   year  month  day  dep_time  dep_delay  arr_time  ...  origin dest air_time  distance hour minute
+0  2013      6   30       940         15      1216  ...     JFK  LAX      313      2475    9     40
+1  2013      5    7      1657         -3      2104  ...     JFK  SJU      216      1598   16     57
+2  2013     12    8       859         -1      1238  ...     JFK  LAX      376      2475    8     59
+3  2013      5   14      1841         -4      2122  ...     JFK  TPA      135      1005   18     41
+4  2013      7   21      1102         -3      1230  ...     LGA  ORF       50       296   11      2
+
+[5 rows x 16 columns]
+2025-09-03 14:52:36,802 - INFO - Basic statistics:
+          year         month           day  ...      distance          hour        minute
+count  32735.0  32735.000000  32735.000000  ...  32735.000000  32735.000000  32735.000000
+mean    2013.0      6.576081     15.777241  ...   1046.244051     13.174462     31.819704
+std        0.0      3.413269      8.793983  ...    733.681907      4.899536     18.226010
+min     2013.0      1.000000      1.000000  ...     94.000000      0.000000      0.000000
+25%     2013.0      4.000000      8.000000  ...    502.000000      9.000000     16.000000
+50%     2013.0      7.000000     16.000000  ...    888.000000     13.000000     32.000000
+75%     2013.0     10.000000     23.000000  ...   1391.000000     17.000000     49.000000
+max     2013.0     12.000000     31.000000  ...   4983.000000     24.000000     59.000000
+
+[8 rows x 12 columns]
+2025-09-03 14:52:36,802 - INFO - === DATA CLEANING ===
+2025-09-03 14:52:36,804 - INFO - Handling missing values...
+2025-09-03 14:52:36,819 - INFO - Missing values: 0 -> 0
+2025-09-03 14:52:36,851 - INFO - Duplicates removed: 0 -> 0
+2025-09-03 14:52:36,852 - INFO - Converting data types...
+2025-09-03 14:52:36,852 - INFO - Creating datetime column from year, month, day...
+2025-09-03 14:52:36,857 - INFO - Data cleaning completed successfully
+2025-09-03 14:52:36,858 - WARNING - Checkpoint T002.2 not found in KETQUA.md
+2025-09-03 14:52:36,858 - INFO - === FEATURE ENGINEERING ===
+2025-09-03 14:52:36,859 - INFO - Creating time-based features...
+2025-09-03 14:52:36,863 - INFO - Creating delay-based features...
+2025-09-03 14:52:36,865 - INFO - Creating distance-based features...
+2025-09-03 14:52:36,866 - INFO - No weather columns found, skipping weather features
+2025-09-03 14:52:36,866 - INFO - Creating route features...
+2025-09-03 14:52:36,871 - INFO - Feature engineering completed successfully
+2025-09-03 14:52:36,872 - WARNING - Checkpoint T002.3 not found in KETQUA.md
+2025-09-03 14:52:36,872 - INFO - === TARGET VARIABLE CREATION ===
+2025-09-03 14:52:36,873 - INFO - Target variable 'delayed' created:
+2025-09-03 14:52:36,874 - INFO -   - Delayed flights: 7,089 (21.66%)
+2025-09-03 14:52:36,874 - INFO -   - On-time flights: 25,646 (78.34%)
+2025-09-03 14:52:36,874 - INFO -   - Total flights: 32,735
+2025-09-03 14:52:36,875 - WARNING - Checkpoint T002.4 not found in KETQUA.md
+2025-09-03 14:52:36,875 - INFO - === DATA QUALITY VALIDATION ===
+2025-09-03 14:52:36,891 - INFO - Data Quality Report:
+2025-09-03 14:52:36,891 - INFO -   - Total rows: 32,735
+2025-09-03 14:52:36,891 - INFO -   - Total columns: 30
+2025-09-03 14:52:36,892 - INFO -   - Missing data: 0.00%
+2025-09-03 14:52:36,892 - INFO -   - Quality score: 100.00/100
+2025-09-03 14:52:36,895 - WARNING - Checkpoint T002.5 not found in KETQUA.md
+2025-09-03 14:52:36,896 - INFO - === SAVING PROCESSED DATA ===
+2025-09-03 14:52:36,967 - INFO - Processed data saved to: outputs/data/nycflights_processed.parquet
+2025-09-03 14:52:36,969 - INFO - Data quality report saved to: outputs/reports/data_quality_report.json
+2025-09-03 14:52:36,970 - INFO - Data summary saved to: outputs/reports/data_summary.md
+2025-09-03 14:52:36,970 - WARNING - Checkpoint T002.6 not found in KETQUA.md
+2025-09-03 14:52:36,970 - INFO - ============================================================

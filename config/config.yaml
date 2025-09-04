@@ -1,0 +1,65 @@
+# NYCFlights13 Flight Delay Prediction Configuration
+
+# Data Configuration
+data:
+  input_file: "nycflights.csv"
+  output_dir: "outputs/data"
+  processed_file: "processed_data.pkl"
+  delay_threshold: 15  # minutes
+
+# Model Configuration
+models:
+  output_dir: "models"
+  best_model_file: "best_flight_delay_model.pkl"
+  all_models_file: "all_models.pkl"
+  preprocessor_file: "preprocessing.pkl"
+  
+  # Model parameters
+  random_forest:
+    n_estimators: 100
+    random_state: 42
+    class_weight: "balanced"
+  
+  gradient_boosting:
+    n_estimators: 100
+    random_state: 42
+  
+  logistic_regression:
+    random_state: 42
+    class_weight: "balanced"
+    max_iter: 1000
+  
+  svm:
+    random_state: 42
+    class_weight: "balanced"
+    probability: true
+
+# Features Configuration
+features:
+  categorical: ["carrier", "origin", "dest"]
+  numerical: ["hour", "month", "day", "distance"]
+  target: "delay_15min"
+
+# Evaluation Configuration
+evaluation:
+  test_size: 0.2
+  random_state: 42
+  output_dir: "outputs/reports"
+  plots_dir: "outputs/plots"
+
+# Logging Configuration
+logging:
+  level: "INFO"
+  format: "%(asctime)s - %(levelname)s - %(message)s"
+  files:
+    data_processing: "outputs/logs/data_processing.log"
+    model_training: "outputs/logs/model_training.log"
+    model_evaluation: "outputs/logs/model_evaluation.log"
+    deployment: "outputs/logs/deployment.log"
+
+# Dashboard Configuration
+dashboard:
+  title: "NYCFlights13 Flight Delay Prediction"
+  page_icon: "✈️"
+  layout: "wide"
+  theme: "light"
